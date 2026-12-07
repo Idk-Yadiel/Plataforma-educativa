@@ -1,0 +1,13 @@
+# Dependencias y archivos generados
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+
+# Archivo compilado antiguo (la versión autónoma actual está en index.html)
+dev-*.js
+
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+.vscode/
