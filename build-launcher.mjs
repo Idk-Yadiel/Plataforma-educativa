@@ -51,7 +51,10 @@ const standaloneHtml = (sourceGuide + builtHtml)
 ${standaloneJs}
     </script>
   </body>`);
-const cleanStandaloneHtml = standaloneHtml.replace(/[ \t]+$/gm, '').trimEnd() + '\n';
+const cleanStandaloneHtml = standaloneHtml
+  .replace(/\r\n?/g, '\n')
+  .replace(/[ \t]+$/gm, '')
+  .trimEnd() + '\n';
 
 if (cleanStandaloneHtml.includes('src="/src/main.jsx"') || cleanStandaloneHtml.includes('/assets/') || cleanStandaloneHtml.includes('emblema-mayaje-interactivo-')) {
   throw new Error('El index.html autónomo no debe depender de rutas del servidor.');
